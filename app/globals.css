@@ -1,0 +1,224 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--theme-font-body), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+}
+
+.text-stroke-ink {
+  -webkit-text-stroke: 1.5px var(--color-text);
+}
+
+.rounded-inherit {
+  border-radius: inherit;
+}
+
+/* GPU & containment helpers (avoid content-visibility on ScrollTrigger/pinned sections) */
+.perf-section {
+  position: relative;
+}
+
+.perf-card {
+  contain: layout paint style;
+}
+
+.perf-strip {
+  overflow: clip;
+  contain: paint;
+}
+
+/* Pause CSS loops automatically whenever section leaves viewport */
+[data-active='false'] .css-loop,
+[data-quality='L0'] .css-decorative-loop {
+  animation-play-state: paused !important;
+}
+
+@keyframes ripple-pop {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(12);
+    opacity: 0;
+  }
+}
+
+.animate-ripple {
+  animation: ripple-pop 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 18s linear infinite;
+}
+
+@keyframes hero-slow-zoom {
+  0% {
+    transform: scale(1.02);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1.02);
+  }
+}
+
+.animate-hero-slow-zoom {
+  animation: hero-slow-zoom 22s ease-in-out infinite;
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left calc(28s / var(--marquee-speed, 1)) linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right calc(32s / var(--marquee-speed, 1)) linear infinite;
+}
+
+@keyframes orbit-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(14px, -12px, 0);
+  }
+}
+
+.animate-orbit-float {
+  animation: orbit-float 5.2s ease-in-out infinite;
+}
+
+@keyframes blob-drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(48px, 32px, 0) scale(1.08);
+  }
+}
+
+@keyframes blob-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-44px, -28px, 0) scale(1.1);
+  }
+}
+
+.ambient-blob-a {
+  animation: blob-drift-a 16s ease-in-out infinite;
+}
+
+.ambient-blob-b {
+  animation: blob-drift-b 20s ease-in-out infinite;
+}
+
+@keyframes wave-shift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-2.5%, 0, 0);
+  }
+}
+
+.animate-wave-shift {
+  animation: wave-shift 9s ease-in-out infinite;
+}
+
+@keyframes theme-circle-wipe {
+  0% {
+    clip-path: circle(0px at var(--wipe-x, 90%) var(--wipe-y, 4%));
+    opacity: 0.95;
+  }
+  65% {
+    clip-path: circle(155vmax at var(--wipe-x, 90%) var(--wipe-y, 4%));
+    opacity: 0.95;
+  }
+  100% {
+    clip-path: circle(155vmax at var(--wipe-x, 90%) var(--wipe-y, 4%));
+    opacity: 0;
+  }
+}
+
+.animate-theme-circle-wipe {
+  animation: theme-circle-wipe 0.64s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes draw-stroke {
+  0% {
+    stroke-dashoffset: 320;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.loader-draw-path {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  animation: draw-stroke 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-slow,
+  .animate-hero-slow-zoom,
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-orbit-float,
+  .ambient-blob-a,
+  .ambient-blob-b,
+  .animate-wave-shift {
+    animation: none !important;
+  }
+}
